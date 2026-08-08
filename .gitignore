@@ -1,0 +1,7 @@
+__pycache__/
+*.pt
+*.mp4
+runs/
+weights/
+YOLOv8_DIOR_Training_Files.zip
+.DS_Store

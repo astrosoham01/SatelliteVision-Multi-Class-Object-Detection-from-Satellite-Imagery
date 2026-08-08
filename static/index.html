@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DefenseVisionAI — Advanced Computer Vision Dashboard for Military Asset Detection & Launch Monitoring">
+    <title>DefenseVisionAI — Intelligence Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════════════════════
+         HEADER
+         ═══════════════════════════════════════════════════════ -->
+    <header class="header">
+        <div class="header-brand">
+            <div class="logo">DV</div>
+            <h1>DEFENSEVISIONAI</h1>
+        </div>
+        <div class="header-status">
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                <span>DIOR MODEL</span>
+            </div>
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                <span>MILITARY MODEL</span>
+            </div>
+            <span class="header-version">v1.0.0</span>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════════════
+         MAIN CONTENT
+         ═══════════════════════════════════════════════════════ -->
+    <main class="main">
+
+        <!-- ─── LEFT: Detection Module ──────────────────────── -->
+        <section class="detect-section">
+            <div class="section-header">
+                <span class="icon">🎯</span>
+                <h2>Asset Detection</h2>
+            </div>
+
+            <!-- Upload Zone -->
+            <div class="glass-card">
+                <div class="upload-zone" id="uploadZone">
+                    <div class="upload-icon">📡</div>
+                    <div class="upload-text">Drop satellite or aerial imagery here</div>
+                    <div class="upload-hint">PNG, JPG, WEBP — or click to browse</div>
+                    <input type="file" id="fileInput" accept="image/*">
+                </div>
+
+                <!-- Controls -->
+                <div class="controls-row">
+                    <div class="control-group">
+                        <label>Model</label>
+                        <select id="modelSelect">
+                            <option value="both" selected>DIOR + Military</option>
+                            <option value="dior">DIOR (Remote Sensing)</option>
+                            <option value="military">Military (Vehicles)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>Confidence</label>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <input type="range" id="confSlider" min="5" max="95" value="25">
+                            <span class="conf-value" id="confValue">0.25</span>
+                        </div>
+                    </div>
+                    <button class="btn-detect" id="btnDetect" disabled>
+                        ▶ ANALYZE
+                    </button>
+                </div>
+            </div>
+
+            <!-- Result Image -->
+            <div class="result-container" id="resultContainer">
+                <div class="result-image-wrap" id="resultImageWrap">
+                    <img id="resultImage" alt="Detection result">
+                    <span class="image-badge" id="imageBadge"></span>
+                </div>
+
+                <!-- Stats Row -->
+                <div class="stats-row" id="statsRow">
+                    <div class="stat-card total">
+                        <div class="stat-value" id="statTotal">0</div>
+                        <div class="stat-label">Total</div>
+                    </div>
+                    <div class="stat-card critical">
+                        <div class="stat-value" id="statCritical">0</div>
+                        <div class="stat-label">Critical</div>
+                    </div>
+                    <div class="stat-card high">
+                        <div class="stat-value" id="statHigh">0</div>
+                        <div class="stat-label">High</div>
+                    </div>
+                    <div class="stat-card medium">
+                        <div class="stat-value" id="statMedium">0</div>
+                        <div class="stat-label">Medium</div>
+                    </div>
+                </div>
+
+                <!-- Detection Table -->
+                <div class="detection-table-wrap">
+                    <table class="detection-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Class</th>
+                                <th>Confidence</th>
+                                <th>Threat</th>
+                                <th>Model</th>
+                            </tr>
+                        </thead>
+                        <tbody id="detectionTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Empty state (before detection) -->
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">🛰️</div>
+                <p>Upload an image to begin asset detection</p>
+            </div>
+        </section>
+
+        <!-- ─── RIGHT: Launch Schedule ──────────────────────── -->
+        <section class="launch-section">
+            <div class="section-header">
+                <span class="icon">🚀</span>
+                <h2>Launch Schedule</h2>
+                <div class="live-indicator">
+                    <span class="dot"></span>
+                    <span>LIVE</span>
+                </div>
+            </div>
+
+            <div class="launch-panel" id="launchPanel">
+                <!-- Launch cards injected by JS -->
+                <div class="empty-state" id="launchLoading">
+                    <div class="spinner" style="margin:0 auto 12px;"></div>
+                    <p>Loading launch data…</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
