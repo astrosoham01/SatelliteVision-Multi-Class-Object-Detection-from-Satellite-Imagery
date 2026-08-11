@@ -64,14 +64,7 @@ Both models feed into a **premium bounding-box renderer** that draws threat-cate
   <img src="docs/images/ship_detection_port.jpg" alt="Ship Detection at Port" width="90%"/>
 </p>
 
-### Satellite — Harbor & Ship Detection (DIOR Model)
-> Wider area detection at harbor showing ship and vehicle detections.
-
-<p align="center">
-  <img src="docs/images/harbor_detection.jpg" alt="Harbor Detection" width="90%"/>
-</p>
-
-### Satellite — Military Vehicle Staging Area
+### Satellite — Military Vehicle Staging Area (Dataset Error Work in Progress)
 > Satellite imagery (MAXAR) of a military vehicle staging area — the type of imagery the Military Model is trained to analyze.
 
 <p align="center">
